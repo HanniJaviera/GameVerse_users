@@ -4,6 +4,8 @@ import com.app.GameVerse_users.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
 
 @RestController
 @RequestMapping("/api/usuarios")
@@ -30,4 +32,11 @@ public class UsuarioController {
         }
         return ResponseEntity.status(401).body("Credenciales incorrectas");
     }
+
+   @GetMapping
+    public ResponseEntity<List<Usuario>> listarTodos() {
+        List<Usuario> usuarios = service.obtenerTodos();
+        return ResponseEntity.ok(usuarios);
+    
+}
 }
